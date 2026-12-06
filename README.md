@@ -102,13 +102,92 @@ A headless setup is also possible using SSH, without a monitor, keyboard or mous
 
 ### Step 2: Connect to the Raspberry Pi
 
-Connect through SSH from another computer:
+There are multiple ways to access your Raspberry Pi. Choose whichever method is convenient.
+
+**Method 1: Using Raspberry Pi Connect (Remote Access)**
+
+Raspberry Pi Connect allows you to access your Raspberry Pi desktop or terminal directly through a web browser.
+
+1. Make sure your Raspberry Pi is connected to the internet.
+2. Open the Raspberry Pi Connect website: https://connect.raspberrypi.com/
+3. Sign in using your Raspberry Pi account.
+4. Link your Raspberry Pi to your account and enable Raspberry Pi Connect.
+5. Open the **Devices** tab.
+6. Select your Raspberry Pi and choose **Remote Shell** to access its terminal.
+
+You can also select Screen Sharing if you want to access the complete desktop.
+
+**Method 2: Using a Monitor, Keyboard and Mouse**
+
+If you have a monitor and peripherals:
+
+1. Connect the monitor to the Raspberry Pi using its micro-HDMI port.
+2. Connect a keyboard and mouse through USB.
+3. Power on the Raspberry Pi.
+4. Open the Terminal application from the desktop.
+
+**Method 3: Using SSH (Remote Terminal Access)**
+
+SSH allows you to access your Raspberry Pi terminal from another computer without requiring a monitor, keyboard or mouse.
+
+1. Ensure that your computer and Raspberry Pi are connected to the same network.
+2. Enable SSH on the Raspberry Pi. You can enable it through Raspberry Pi Imager or by running `sudo raspi-config` and navigating to Interface Options → SSH.
+3. Open Terminal on your computer.
+4. Find the Raspberry Pi's IP address. If you have access to its terminal, run:
 
 ```bash
-ssh username@raspberrypi.local
+hostname -I
 ```
 
-Replace `username` with your configured username.
+5. Connect using SSH:
+
+```bash
+ssh <username>@<raspberry_pi_ip>
+```
+
+Replace `<username>` with your Raspberry Pi username and `<raspberry_pi_ip>` with its IP address.
+
+For example:
+
+```bash
+ssh pi@192.168.1.100
+```
+
+Accept the host key confirmation if prompted, then enter your Raspberry Pi password.
+
+**You are now connected to your Raspberry Pi!**
+
+---
+
+### Step 3: Open the Terminal and Update the System
+
+Once connected through any of the above methods, open the Terminal and execute the following commands.
+
+Update the package lists:
+
+```bash
+sudo apt update
+```
+
+Upgrade the installed packages:
+
+```bash
+sudo apt upgrade -y
+```
+
+Install essential development and system utilities:
+
+```bash
+sudo apt install -y \
+    git \
+    curl \
+    wget \
+    vim \
+    htop \
+    unzip
+```
+
+### Step 4: Verify the Raspberry Pi Environment
 
 Check the operating system:
 
@@ -122,11 +201,13 @@ Check the processor architecture:
 uname -m
 ```
 
-For a 64-bit Raspberry Pi 5, the expected architecture is:
+For a 64-bit Raspberry Pi 5, the expected output is:
 
 ```text
 aarch64
 ```
+
+Your Raspberry Pi is now ready for the installation of the software and dependencies required by PiSpy.
 
 ### Step 3: Update the system
 
