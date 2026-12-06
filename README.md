@@ -1,151 +1,130 @@
 # PiSpy – Raspberry Pi Surveillance & Live Streaming System
 
 <p align="center">
-  <strong>A lightweight, Raspberry Pi-powered surveillance system with real-time webcam streaming, motion detection and remote monitoring.</strong>
+  <strong>A Raspberry Pi-powered surveillance project for live webcam streaming, motion detection and remote monitoring.</strong>
 </p>
 
 ---
 
 ## 1. Introduction
 
-**PiSpy** is a Raspberry Pi-based surveillance project designed to capture live video from a USB webcam and make it accessible through a web browser.
+**PiSpy** is a lightweight surveillance project built using a Raspberry Pi and a USB webcam. It allows users to capture live video, access the camera feed through a web browser and experiment with motion detection and remote monitoring.
 
-The project explores two approaches to building a low-cost surveillance system:
+The project explores two different approaches:
 
-- **OpenCV + C++:** A custom-built HTTP server that captures webcam frames and streams them using MJPEG.
-- **Motion + motionEye:** A surveillance solution offering a web-based interface, motion detection and camera management.
+1. **OpenCV + C++:** A custom-built application that captures webcam frames and streams them over HTTP using MJPEG.
+2. **Motion + motionEye:** A ready-to-use surveillance solution that provides motion detection and a web-based camera management interface.
 
-The project was developed using a Raspberry Pi 5 and a Logitech USB webcam, running Debian-based Linux.
+Both approaches can be explored independently.
 
-### Project objectives
+### Project Objectives
 
-- Build an affordable surveillance system using a Raspberry Pi.
-- Capture live video through a USB webcam.
-- Stream video over a local network.
-- Explore computer vision using OpenCV.
-- Implement motion detection using Motion.
+- Build an affordable surveillance system using Raspberry Pi.
+- Capture live video using a USB webcam.
+- Stream camera footage over a local network.
+- Learn OpenCV and C++ for video processing.
+- Explore motion detection using Motion.
 - Configure a web-based surveillance dashboard.
-- Experiment with secure remote access using Tailscale.
+- Experiment with secure remote access.
 
-## 2. Features
-
-| Feature | Description |
-|---|---|
-| Live video streaming | View the camera feed in a browser |
-| USB webcam support | Capture video through a connected USB camera |
-| MJPEG streaming | Stream JPEG frames over HTTP |
-| Motion detection | Detect movement using Motion |
-| Web dashboard | Manage the camera through motionEye |
-| Remote monitoring | Experiment with remote access using Tailscale |
-| Lightweight implementation | Designed to run on Raspberry Pi hardware |
-
-## 3. Hardware Requirements
-
-The following components are required for the basic setup.
+## 2. Hardware Requirements
 
 | Component | Purpose |
 |---|---|
 | Raspberry Pi 5 | Main processing unit |
-| MicroSD card (32 GB or higher recommended) | Operating system and project storage |
-| USB webcam (Logitech C270 or compatible) | Captures live video |
-| Raspberry Pi power supply | Provides stable power |
-| Wi-Fi or Ethernet connection | Network communication |
-| USB cable / adapter | Connects the webcam if required |
+| MicroSD Card (32 GB recommended) | Operating system and storage |
+| Logitech C270 USB Webcam | Live video capture |
+| Raspberry Pi Power Supply | Power source |
+| Wi-Fi / Ethernet | Network connectivity |
 
-### Optional components
-
+**Optional components:**
 - Raspberry Pi case
 - Cooling fan or heatsink
-- Ethernet cable
-- External storage
-- Camera mounting stand
+- Camera stand or mounting bracket
+- External storage device
 
-## 4. Software Requirements
+## 3. Software Requirements
 
 | Software | Purpose |
 |---|---|
 | Raspberry Pi OS / Debian Linux | Operating system |
-| C++17 | Programming language for custom streaming |
-| OpenCV | Webcam capture and image processing |
-| CMake | Build configuration |
+| C++17 | Application development |
+| OpenCV | Video capture and processing |
+| CMake | Project compilation |
 | GCC / G++ | C++ compiler |
-| cpp-httplib | Lightweight HTTP server library |
-| Motion | Motion detection engine |
-| motionEye | Web-based surveillance interface |
+| cpp-httplib | HTTP server |
+| Motion | Motion detection |
+| motionEye | Web-based camera interface |
 | Tailscale | Optional remote connectivity |
 
-**Tested project environment:** Raspberry Pi 5, Debian GNU/Linux 13 (Trixie), Python 3.13.5, OpenCV, Motion and motionEye 0.44.0.
+### Tested Environment
 
-Versions and compatibility may differ on other systems.
+The project was developed and tested using:
+
+- Raspberry Pi 5
+- Debian GNU/Linux 13 (Trixie)
+- Python 3.13.5
+- OpenCV
+- Motion 4.7.0
+- motionEye 0.44.0
+
+Software versions may differ depending on the operating system.
 
 ---
 
-# 5. Initial Raspberry Pi Setup
+# 4. Raspberry Pi Initial Setup
 
-### Step 1: Install the operating system
+### Step 1: Install Raspberry Pi OS
 
-1. Download Raspberry Pi Imager:
-   https://www.raspberrypi.com/software/
-2. Insert the microSD card into your computer.
+1. Download [Raspberry Pi Imager](https://www.raspberrypi.com/software/).
+2. Insert your microSD card into your computer.
 3. Open Raspberry Pi Imager.
-4. Select Raspberry Pi 5 as the device.
-5. Select Raspberry Pi OS (64-bit), or another compatible Debian-based 64-bit OS.
-6. Configure:
-   - Hostname
-   - Username and password
-   - Wi-Fi credentials
-   - SSH access
-7. Write the operating system to the microSD card.
-8. Insert the card into the Raspberry Pi and power it on.
-
-A headless setup is also possible using SSH, without a monitor, keyboard or mouse.
+4. Select Raspberry Pi 5.
+5. Choose Raspberry Pi OS (64-bit).
+6. Configure the hostname, username, password and Wi-Fi connection.
+7. Enable SSH if you plan to access the Pi remotely.
+8. Write the operating system to the microSD card.
+9. Insert the card into your Raspberry Pi and power it on.
 
 ### Step 2: Connect to the Raspberry Pi
 
-There are multiple ways to access your Raspberry Pi. Choose whichever method is convenient.
+You can access your Raspberry Pi in any of the following ways.
 
-**Method 1: Using Raspberry Pi Connect (Remote Access)**
+**Method 1: Raspberry Pi Connect**
 
-Raspberry Pi Connect allows you to access your Raspberry Pi desktop or terminal directly through a web browser.
+1. Visit https://connect.raspberrypi.com/
+2. Sign in to your Raspberry Pi account.
+3. Connect your Raspberry Pi to your account.
+4. Open the Devices section.
+5. Select your device and choose Remote Shell to access its terminal.
 
-1. Make sure your Raspberry Pi is connected to the internet.
-2. Open the Raspberry Pi Connect website: https://connect.raspberrypi.com/
-3. Sign in using your Raspberry Pi account.
-4. Link your Raspberry Pi to your account and enable Raspberry Pi Connect.
-5. Open the **Devices** tab.
-6. Select your Raspberry Pi and choose **Remote Shell** to access its terminal.
+You can also use Screen Sharing to access the graphical desktop.
 
-You can also select Screen Sharing if you want to access the complete desktop.
+**Method 2: Monitor, Keyboard and Mouse**
 
-**Method 2: Using a Monitor, Keyboard and Mouse**
-
-If you have a monitor and peripherals:
-
-1. Connect the monitor to the Raspberry Pi using its micro-HDMI port.
+1. Connect a monitor using the micro-HDMI port.
 2. Connect a keyboard and mouse through USB.
 3. Power on the Raspberry Pi.
-4. Open the Terminal application from the desktop.
+4. Open Terminal from the desktop.
 
-**Method 3: Using SSH (Remote Terminal Access)**
+**Method 3: SSH (Remote Terminal)**
 
-SSH allows you to access your Raspberry Pi terminal from another computer without requiring a monitor, keyboard or mouse.
+SSH allows you to access your Raspberry Pi from another computer without connecting a monitor or keyboard.
 
-1. Ensure that your computer and Raspberry Pi are connected to the same network.
-2. Enable SSH on the Raspberry Pi. You can enable it through Raspberry Pi Imager or by running `sudo raspi-config` and navigating to Interface Options → SSH.
+1. Ensure SSH is enabled on the Raspberry Pi.
+2. Connect both devices to the same network.
 3. Open Terminal on your computer.
-4. Find the Raspberry Pi's IP address. If you have access to its terminal, run:
+4. Find the Raspberry Pi's IP address using:
 
 ```bash
 hostname -I
 ```
 
-5. Connect using SSH:
+5. Connect using:
 
 ```bash
 ssh <username>@<raspberry_pi_ip>
 ```
-
-Replace `<username>` with your Raspberry Pi username and `<raspberry_pi_ip>` with its IP address.
 
 For example:
 
@@ -153,41 +132,26 @@ For example:
 ssh pi@192.168.1.100
 ```
 
-Accept the host key confirmation if prompted, then enter your Raspberry Pi password.
+Replace the username and IP address with your actual details.
 
-**You are now connected to your Raspberry Pi!**
+You are now connected to your Raspberry Pi!
 
----
+### Step 3: Update the System
 
-### Step 3: Open the Terminal and Update the System
-
-Once connected through any of the above methods, open the Terminal and execute the following commands.
-
-Update the package lists:
+Open the Raspberry Pi terminal and execute:
 
 ```bash
 sudo apt update
-```
-
-Upgrade the installed packages:
-
-```bash
 sudo apt upgrade -y
 ```
 
-Install essential development and system utilities:
+Install basic utilities:
 
 ```bash
-sudo apt install -y \
-    git \
-    curl \
-    wget \
-    vim \
-    htop \
-    unzip
+sudo apt install -y git curl wget vim htop unzip
 ```
 
-### Step 4: Verify the Raspberry Pi Environment
+### Step 4: Verify the System
 
 Check the operating system:
 
@@ -201,90 +165,83 @@ Check the processor architecture:
 uname -m
 ```
 
-For a 64-bit Raspberry Pi 5, the expected output is:
+For a 64-bit Raspberry Pi 5, the expected architecture is:
 
 ```text
 aarch64
 ```
 
-Your Raspberry Pi is now ready for the installation of the software and dependencies required by PiSpy.
-
-### Step 3: Update the system
-
-```bash
-sudo apt update
-sudo apt upgrade -y
-```
-
-Install basic utilities:
-
-```bash
-sudo apt install -y \
-    git \
-    curl \
-    wget \
-    vim \
-    htop \
-    unzip
-```
-
 ---
 
-# 6. USB Webcam Setup
+# 5. USB Webcam Setup
 
-Connect the USB webcam to the Raspberry Pi.
+Connect your Logitech USB webcam to the Raspberry Pi.
 
-Install video device utilities:
+Install the Video4Linux utilities:
 
 ```bash
 sudo apt install -y v4l-utils
 ```
 
-List the available video devices:
+Check whether the webcam is detected:
+
+```bash
+ls /dev/video*
+```
+
+List connected cameras:
 
 ```bash
 v4l2-ctl --list-devices
 ```
 
-Check whether the webcam is detected:
-
-```bash
-ls -l /dev/video*
-```
-
-Inspect the camera capabilities:
+Inspect camera information:
 
 ```bash
 v4l2-ctl -d /dev/video0 --all
 ```
 
-If the webcam is detected as `/dev/video0`, it can be accessed by OpenCV and Motion.
+To view supported resolutions and formats:
 
-**Note:** If multiple cameras are connected, the device number may differ.
+```bash
+v4l2-ctl -d /dev/video0 --list-formats-ext
+```
+
+If the webcam is detected as `/dev/video0`, it is ready to be used by OpenCV or Motion.
+
+**Note:** The camera device number may differ depending on the connected hardware.
 
 ---
 
-# 7. Installing OpenCV and C++ Development Tools
+# 6. Installing OpenCV and C++ Development Tools
 
-OpenCV is used to capture and process webcam frames.
+OpenCV is used to capture and process images from the USB webcam.
 
-### Step 1: Install the required packages
+### Step 1: Install the dependencies
+
+Run:
 
 ```bash
 sudo apt install -y \
     build-essential \
     cmake \
     pkg-config \
-    libopencv-dev
+    libopencv-dev \
+    libcpp-httplib-dev
 ```
 
-### Step 2: Verify OpenCV installation
+These packages provide:
+
+- GCC and G++ – C++ compilation.
+- CMake – Project build configuration.
+- OpenCV – Video capture and image processing.
+- cpp-httplib – HTTP server functionality.
+
+### Step 2: Verify OpenCV
 
 ```bash
 pkg-config --modversion opencv4
 ```
-
-This should display the installed OpenCV version.
 
 ### Step 3: Verify the C++ compiler
 
@@ -298,42 +255,29 @@ g++ --version
 cmake --version
 ```
 
-### Step 5: Obtain cpp-httplib
-
-The C++ streaming implementation uses `httplib.h` from the cpp-httplib project.
-
-Official repository:
-
-https://github.com/yhirose/cpp-httplib
-
-Download the header and place it in the project's include directory, then configure the compiler's include path accordingly.
+**Note:** cpp-httplib is installed as a system dependency. You do not need to download `httplib.h` separately when using the Debian development package.
 
 ---
 
-# 8. Installing Motion and motionEye
+# 7. Installing Motion and motionEye
 
-PiSpy also explores a dedicated surveillance implementation using Motion and motionEye.
+PiSpy also explores a dedicated surveillance setup using Motion and motionEye.
 
 ### What are Motion and motionEye?
 
-**Motion** is a software-based motion detection engine. It monitors camera input and detects changes in the captured video.
+- **Motion:** A Linux-based motion detection program that monitors camera input and detects movement.
+- **motionEye:** A web-based interface for configuring and managing Motion cameras.
 
-**motionEye** is a web-based interface for managing Motion and configuring surveillance cameras.
-
-Together, they provide a more complete surveillance management environment.
+Together, they provide a convenient surveillance dashboard.
 
 ### Step 1: Install Motion
 
 ```bash
 sudo apt update
-
-sudo apt install -y \
-    motion \
-    ffmpeg \
-    v4l-utils
+sudo apt install -y motion ffmpeg
 ```
 
-Check the installed version:
+Verify the installation:
 
 ```bash
 motion -h
@@ -341,19 +285,15 @@ motion -h
 
 ### Step 2: Install Python prerequisites
 
-Recent Debian-based distributions restrict system-wide Python package installation.
-
-To avoid modifying the system Python environment, use a virtual environment.
-
 ```bash
-sudo apt install -y \
-    ca-certificates \
-    curl \
-    python3 \
-    python3-venv
+sudo apt install -y ca-certificates curl python3 python3-venv
 ```
 
-### Step 3: Create a motionEye virtual environment
+### Step 3: Create a virtual environment
+
+Recent Debian versions restrict system-wide Python package installations. A virtual environment keeps motionEye's Python dependencies separate from the system.
+
+Run:
 
 ```bash
 sudo python3 -m venv --upgrade-deps /opt/motioneye
@@ -371,62 +311,65 @@ sudo /opt/motioneye/bin/pip install motioneye
 sudo /opt/motioneye/bin/motioneye_init
 ```
 
-This initializes the configuration and systemd service.
-
-### Step 6: Start the service
+### Step 6: Start motionEye
 
 ```bash
 sudo systemctl enable --now motioneye
 ```
 
-Check its status:
+Check the service:
 
 ```bash
 sudo systemctl status motioneye
 ```
 
-### Step 7: Open the motionEye dashboard
+### Step 7: Access the Dashboard
 
-From another device connected to the same network, open:
+Find the Raspberry Pi's IP address:
+
+```bash
+hostname -I
+```
+
+Open a browser on another device connected to the network:
 
 ```text
 http://<RASPBERRY_PI_IP>:8765
 ```
 
-Replace `<RASPBERRY_PI_IP>` with the Raspberry Pi's local IP address.
+The motionEye dashboard should now be accessible.
 
-For the initial setup, consult the current motionEye installation instructions regarding default credentials. Set strong passwords for both administrator and surveillance accounts immediately.
+For the initial login, follow the current motionEye instructions. Set a strong administrator password before using the dashboard.
 
-### Step 8: Configure the camera
+### Step 8: Configure the Camera
 
 Inside the motionEye dashboard:
 
 1. Add a camera.
-2. Select the appropriate camera device.
-3. Configure the resolution.
-4. Set the desired frame rate.
-5. Configure motion detection.
-6. Set recording and storage preferences.
-7. Save the configuration.
+2. Select the connected USB webcam.
+3. Configure the resolution and frame rate.
+4. Enable motion detection.
+5. Configure recording and storage settings.
+6. Save the configuration.
+
+**Important:** motionEye and the custom C++ application are independent implementations. Do not run both against the same webcam simultaneously unless you have configured separate camera devices.
 
 ---
 
-# 9. Building the Custom C++ Streaming Server
+# 8. Building the C++ Live Streaming Application
 
-This is the second implementation of PiSpy.
+This implementation uses OpenCV and cpp-httplib to create a simple web-based live camera stream.
 
-It uses OpenCV to capture frames from a USB webcam and cpp-httplib to serve the video stream through HTTP.
-
-### Project architecture
+### How It Works
 
 ```text
 USB Webcam
     |
     v
-OpenCV VideoCapture
+OpenCV Video Capture
     |
     v
-Frame Capture
+Frame Processing
     |
     v
 JPEG Encoding
@@ -436,64 +379,57 @@ C++ HTTP Server
     |
     +---- /        -> Web Interface
     |
-    +---- /stream  -> MJPEG Video
+    +---- /stream  -> MJPEG Stream
     |
     v
 Web Browser
 ```
 
-### Step 1: Clone the repository
+### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/PiSpy.git
+git clone https://github.com/robo-dev-komal/PiSpy.git
+```
 
+Enter the project directory:
+
+```bash
 cd PiSpy
 ```
 
-### Step 2: Configure the C++ project
-
-Ensure that the project contains:
-
-- `main.cpp`
-- `CMakeLists.txt`
-- `httplib.h`
-
-The CMake configuration must point to the actual location of `main.cpp` and the httplib header.
-
-### Step 3: Create a build directory
+### Step 2: Create the Build Directory
 
 ```bash
 mkdir build
-
 cd build
 ```
 
-### Step 4: Configure the project
+### Step 3: Configure the Project
 
 ```bash
 cmake ..
 ```
 
-### Step 5: Compile the program
+### Step 4: Compile the Application
 
 ```bash
 make -j$(nproc)
 ```
 
-### Step 6: Run the server
+### Step 5: Run PiSpy
 
 ```bash
 ./cctv_stream
 ```
 
-Expected startup message:
+You should see:
 
 ```text
 CCTV server running.
-Open http://<your-pi-ip>:8080
+Open http://<your-pi-ip>:8080 in a browser on the same network.
 ```
 
-### Step 7: Access the video feed
+### Step 6: Access the Live Camera Feed
 
 Find the Raspberry Pi's IP address:
 
@@ -501,187 +437,130 @@ Find the Raspberry Pi's IP address:
 hostname -I
 ```
 
-Open the following address in a browser:
+Open the following address on another device connected to the same network:
 
 ```text
 http://<RASPBERRY_PI_IP>:8080
 ```
 
-The browser displays the custom PiSpy live video interface.
-
-The direct MJPEG endpoint is:
+To access the direct MJPEG stream:
 
 ```text
 http://<RASPBERRY_PI_IP>:8080/stream
 ```
 
-**Current implementation settings:**
+**Congratulations! Your custom PiSpy streaming server is running.**
+
+### Current Application Configuration
 
 | Parameter | Value |
 |---|---|
-| Camera index | 0 |
+| Camera device | 0 |
 | Resolution | 640 × 480 |
 | JPEG quality | 70 |
-| Target frame delay | 50 ms |
-| HTTP port | 8080 |
+| Frame delay | 50 ms |
+| Server port | 8080 |
 
-These are the settings in the current uploaded C++ implementation.
+These values reflect the current C++ implementation.
 
 ---
 
-# 10. Remote Access Using Tailscale
+# 9. Remote Access Using Tailscale
 
-PiSpy also explores remote camera access using Tailscale.
+Tailscale allows devices to communicate through a private network, even when they are connected to different internet connections.
 
-Tailscale creates a private network between connected devices.
-
-Two approaches are possible:
-
-- **Tailscale Serve:** Access a service privately from devices in your tailnet.
-- **Tailscale Funnel:** Make a service accessible through an HTTPS URL to users outside your tailnet.
+It can be used to access PiSpy remotely.
 
 ### Step 1: Install Tailscale
 
-Follow the official installation instructions:
+Visit:
 
 https://tailscale.com/download
 
-### Step 2: Authenticate the Raspberry Pi
+Follow the installation instructions for Raspberry Pi OS / Debian.
+
+### Step 2: Authenticate
 
 ```bash
 sudo tailscale up
 ```
 
-Follow the authentication instructions.
+Follow the authentication link displayed in the terminal.
 
-### Step 3: Check connectivity
+### Step 3: Check Connectivity
 
 ```bash
 tailscale status
 ```
 
-### Step 4: Configure remote access
+### Step 4: Access PiSpy Remotely
 
-For private access, configure Tailscale Serve.
+For private access, use Tailscale Serve.
 
-For public HTTPS access, Funnel can be configured after enabling it in the tailnet policy.
+For HTTPS access outside your private tailnet, Tailscale Funnel can be configured separately.
 
-Refer to:
+Official documentation:
 
 https://tailscale.com/docs/features/tailscale-funnel
 
-**Security warning:** The C++ HTTP server and camera stream do not implement application-level authentication. Do not expose them directly to the public internet. Use appropriate access controls, authentication and a secure proxy before sharing any camera feed.
+**Security:** The current C++ streaming server does not include user authentication. Do not expose its port directly to the public internet. Use appropriate access controls before making a camera stream remotely accessible.
 
-Never commit authentication keys, passwords, private IP information or Tailscale configuration secrets to GitHub.
+Never upload passwords, authentication keys, private IP addresses or other confidential configuration details to GitHub.
 
 ---
 
-# 11. Troubleshooting
+# 10. Troubleshooting
 
-### Problem 1: Webcam not detected
+| Problem | Possible solution |
+|---|---|
+| Webcam not detected | Check USB connection and `/dev/video*` |
+| OpenCV cannot open camera | Verify camera index and device permissions |
+| OpenCV not found | Install `libopencv-dev` |
+| CMake configuration fails | Check `CMakeLists.txt` and dependencies |
+| Port 8080 unavailable | Check whether another process is using the port |
+| motionEye dashboard inaccessible | Check `systemctl status motioneye` |
+| Video stream not loading | Verify camera connection, server status and network |
 
-Check:
+Useful commands:
 
-```bash
-ls /dev/video*
-```
-
-Then:
+Check connected cameras:
 
 ```bash
 v4l2-ctl --list-devices
 ```
 
-Check the USB connection and device permissions.
-
-### Problem 2: OpenCV cannot open the camera
-
-Check the camera index in the source code:
-
-```cpp
-cv::VideoCapture cap(0);
-```
-
-Try another index if multiple video devices are connected.
-
-Ensure another process is not already using the webcam.
-
-### Problem 3: CMake cannot find OpenCV
-
-Install the development package:
+Check port 8080:
 
 ```bash
-sudo apt install libopencv-dev
+sudo ss -ltnp | grep :8080
 ```
 
-Verify:
-
-```bash
-pkg-config --modversion opencv4
-```
-
-### Problem 4: Port 8080 is unavailable
-
-Check whether another process is using it:
-
-```bash
-sudo lsof -i :8080
-```
-
-### Problem 5: motionEye dashboard is inaccessible
-
-Check the service:
-
-```bash
-sudo systemctl status motioneye
-```
-
-Inspect its logs:
+Check motionEye logs:
 
 ```bash
 sudo journalctl -u motioneye -n 50
 ```
 
-### Problem 6: Video feed is not loading
+---
 
-Check:
+# 11. Future Improvements
 
-- Whether the webcam is connected.
-- Whether the server is running.
-- Whether the correct IP address is being used.
-- Whether the correct port is open.
-- Whether the camera is already in use by another application.
+PiSpy can be extended with several additional features:
+
+- Motion-triggered video recording.
+- Automatic image and video capture.
+- Multiple camera support.
+- Secure user authentication.
+- Improved live monitoring dashboard.
+- Email and notification alerts.
+- AI-based object detection.
+- Improved storage management.
+- Automatic startup using systemd.
+- Mobile-friendly camera interface.
 
 ---
 
-# 12. Important Notes
-
-- The C++ streaming server and motionEye are separate implementations.
-- Both implementations may compete for the same webcam. Stop one before starting the other unless using separate camera devices.
-- The current C++ implementation is a basic MJPEG streaming server, not a complete authenticated surveillance application.
-- Remote access must be configured carefully.
-- Performance depends on camera capability, network bandwidth and Raspberry Pi configuration.
-
-# 13. Future Improvements
-
-PiSpy can be expanded with the following features:
-
-- Motion-triggered video recording.
-- Automatic snapshot capture.
-- Secure user authentication.
-- Live monitoring dashboard.
-- Recording playback.
-- Camera configuration interface.
-- Email or notification alerts.
-- Multiple camera support.
-- Object detection using AI.
-- Improved storage management.
-- Automatic startup using systemd.
-- Mobile-friendly monitoring interface.
-
-# 14. Acknowledgements and References
-
-This project uses the following open-source technologies:
+# 12. References
 
 - [Raspberry Pi Documentation](https://www.raspberrypi.com/documentation/)
 - [OpenCV](https://opencv.org/)
